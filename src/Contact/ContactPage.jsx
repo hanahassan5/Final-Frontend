@@ -59,7 +59,8 @@ function ContactPage() {
       });
       const result = await response.json();
       if (!response.ok || String(result.success) !== 'true') {
-        setStatus('error');
+        const needsActivation = /needs activation|needs to be activated/i.test(result.message);
+        setStatus(needsActivation ? 'inactive' : 'error');
         return;
       }
       setForm(EMPTY);
@@ -179,6 +180,9 @@ function ContactPage() {
                   {sending ? t('Sending…') : t('Send')}
                 </button>
                 {status === 'sent' && <p role="status">{t('Message submitted successfully.')}</p>}
+                {status === 'inactive' && (
+                  <p role="alert">{t('Email is awaiting activation. Please use WhatsApp for now.')}</p>
+                )}
                 {status === 'error' && (
                   <p role="alert">{t('Could not send. Please retry or use WhatsApp.')}</p>
                 )}
