@@ -1,6 +1,6 @@
 // contact page
 import React, { useState } from 'react';
-import { STORE_EMAIL } from '../data/contact';
+import { STORE_EMAIL, sendStoreEmail } from '../data/contact';
 import { useSettings } from '../Settings';
 import PageHeading from '../components/PageHeading';
 
@@ -47,27 +47,13 @@ function ContactPage() {
     }
 
     setStatus('sending');
-    try {
-      const response = await fetch(`https://formsubmit.co/ajax/${STORE_EMAIL}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          email: form.email.trim(),
-          message: form.message.trim()
-        })
-      });
-      const result = await response.json();
-      if (!response.ok || String(result.success) !== 'true') {
-        const needsActivation = /needs activation|needs to be activated/i.test(result.message);
-        setStatus(needsActivation ? 'inactive' : 'error');
-        return;
-      }
-      setForm(EMPTY);
-      setStatus('sent');
-    } catch {
-      setStatus('error');
-    }
+    const result = await sendStoreEmail({
+      name: form.name.trim(),
+      email: form.email.trim(),
+      message: form.message.trim()
+    });
+    if (result === 'sent') setForm(EMPTY);
+    setStatus(result);
   };
 
   return (

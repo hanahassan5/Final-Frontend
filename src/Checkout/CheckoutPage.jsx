@@ -5,7 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from 'react-use-cart';
 import PageHeading from '../components/PageHeading';
 import { shippingFor } from '../utils/format';
-import { createOrderNumber, saveOrder } from '../utils/order';
+import { createOrderNumber, saveOrder, sendOrder } from '../utils/order';
 
 const EMPTY_FORM = {
   fullName: '',
@@ -38,7 +38,8 @@ function CheckoutPage() {
 
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
-  const [placing, setPlacing] = useState(false);
+  const [status, setStatus] = useState('idle');
+  const placing = status === 'sending';
 
   const shipping = shippingFor(cartTotal);
   const total = cartTotal + shipping;
@@ -54,8 +55,10 @@ function CheckoutPage() {
     });
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    if (placing || isEmpty) return;
+    setStatus('idle');
     const found = validate(form);
     setErrors(found);
 
@@ -66,7 +69,7 @@ function CheckoutPage() {
       return;
     }
 
-    setPlacing(true);
+    setStatus('sending');
 
     const order = {
       orderNumber: createOrderNumber(),
@@ -93,6 +96,12 @@ function CheckoutPage() {
       shipping,
       total
     };
+
+    const result = await sendOrder(order);
+    if (result !== 'sent') {
+      setStatus(result);
+      return;
+    }
 
     saveOrder(order);
     emptyCart();
@@ -130,140 +139,143 @@ function CheckoutPage() {
               <form className="form-card checkout-form" onSubmit={handleSubmit} noValidate>
                 <h4>{t("Delivery details")}</h4>
 
-                <div className="row">
-                  <div className="col-md-6">
-                    <label htmlFor="fullName">{t("Full name")}</label>
-                    <input
-                      id="fullName"
-                      name="fullName"
-                      type="text"
-                      value={form.fullName}
-                      onChange={update('fullName')}
-                      className={errors.fullName ? 'has-error' : ''}
-                      placeholder={t("Hana Hassan")}
-                    />
-                    {errors.fullName && <span className="field-error">{t(errors.fullName)}</span>}
+                <fieldset disabled={placing}>
+                  <div className="row">
+                    <div className="col-md-6">
+                      <label htmlFor="fullName">{t("Full name")}</label>
+                      <input
+                        id="fullName"
+                        name="fullName"
+                        type="text"
+                        value={form.fullName}
+                        onChange={update('fullName')}
+                        className={errors.fullName ? 'has-error' : ''}
+                        placeholder={t("Hana Hassan")}
+                      />
+                      {errors.fullName && <span className="field-error">{t(errors.fullName)}</span>}
+                    </div>
+
+                    <div className="col-md-6">
+                      <label htmlFor="email">{t("Email")}</label>
+                      <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        value={form.email}
+                        onChange={update('email')}
+                        className={errors.email ? 'has-error' : ''}
+                        placeholder="you@example.com"
+                      />
+                      {errors.email && <span className="field-error">{t(errors.email)}</span>}
+                    </div>
+
+                    <div className="col-md-6">
+                      <label htmlFor="phone">{t("Phone")}</label>
+                      <input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        value={form.phone}
+                        onChange={update('phone')}
+                        className={errors.phone ? 'has-error' : ''}
+                        placeholder="+20 100 000 0000"
+                      />
+                      {errors.phone && <span className="field-error">{t(errors.phone)}</span>}
+                    </div>
+
+                    <div className="col-md-6">
+                      <label htmlFor="city">{t("City")}</label>
+                      <input
+                        id="city"
+                        name="city"
+                        type="text"
+                        value={form.city}
+                        onChange={update('city')}
+                        className={errors.city ? 'has-error' : ''}
+                        placeholder={t("Cairo")}
+                      />
+                      {errors.city && <span className="field-error">{t(errors.city)}</span>}
+                    </div>
+
+                    <div className="col-md-12">
+                      <label htmlFor="address">{t("Street address")}</label>
+                      <input
+                        id="address"
+                        name="address"
+                        type="text"
+                        value={form.address}
+                        onChange={update('address')}
+                        className={errors.address ? 'has-error' : ''}
+                        placeholder={t("12 El-Nasr Street, building 4, apartment 7")}
+                      />
+                      {errors.address && <span className="field-error">{t(errors.address)}</span>}
+                    </div>
+
+                    <div className="col-md-6">
+                      <label htmlFor="postalCode">{t("Postal code")}</label>
+                      <input
+                        id="postalCode"
+                        name="postalCode"
+                        type="text"
+                        inputMode="numeric"
+                        value={form.postalCode}
+                        onChange={update('postalCode')}
+                        className={errors.postalCode ? 'has-error' : ''}
+                        placeholder="11511"
+                      />
+                      {errors.postalCode && <span className="field-error">{t(errors.postalCode)}</span>}
+                    </div>
+
+                    <div className="col-md-6">
+                      <label htmlFor="notes">{t("Delivery notes (optional)")}</label>
+                      <input
+                        id="notes"
+                        name="notes"
+                        type="text"
+                        value={form.notes}
+                        onChange={update('notes')}
+                        placeholder={t("Ring the bell twice")}
+                      />
+                    </div>
                   </div>
 
-                  <div className="col-md-6">
-                    <label htmlFor="email">{t("Email")}</label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      value={form.email}
-                      onChange={update('email')}
-                      className={errors.email ? 'has-error' : ''}
-                      placeholder="you@example.com"
-                    />
-                    {errors.email && <span className="field-error">{t(errors.email)}</span>}
+                  <h4 className="form-subheading">{t("Payment")}</h4>
+
+                  <div className="payment-options">
+                    <label className={form.payment === 'cod' ? 'is_selected' : ''}>
+                      <input
+                        type="radio"
+                        name="payment"
+                        value="cod"
+                        checked={form.payment === 'cod'}
+                        onChange={update('payment')}
+                      />
+                      <span>
+                        <strong>{t("Cash on delivery")}</strong>
+                        <small>{t("Pay the courier when your order arrives.")}</small>
+                      </span>
+                    </label>
+
+                    <label className={form.payment === 'card' ? 'is_selected' : ''}>
+                      <input
+                        type="radio"
+                        name="payment"
+                        value="card"
+                        checked={form.payment === 'card'}
+                        onChange={update('payment')}
+                      />
+                      <span>
+                        <strong>{t("Card on delivery")}</strong>
+                        <small>{t("The courier brings a card reader.")}</small>
+                      </span>
+                    </label>
                   </div>
-
-                  <div className="col-md-6">
-                    <label htmlFor="phone">{t("Phone")}</label>
-                    <input
-                      id="phone"
-                      name="phone"
-                      type="tel"
-                      value={form.phone}
-                      onChange={update('phone')}
-                      className={errors.phone ? 'has-error' : ''}
-                      placeholder="+20 100 000 0000"
-                    />
-                    {errors.phone && <span className="field-error">{t(errors.phone)}</span>}
-                  </div>
-
-                  <div className="col-md-6">
-                    <label htmlFor="city">{t("City")}</label>
-                    <input
-                      id="city"
-                      name="city"
-                      type="text"
-                      value={form.city}
-                      onChange={update('city')}
-                      className={errors.city ? 'has-error' : ''}
-                      placeholder={t("Cairo")}
-                    />
-                    {errors.city && <span className="field-error">{t(errors.city)}</span>}
-                  </div>
-
-                  <div className="col-md-12">
-                    <label htmlFor="address">{t("Street address")}</label>
-                    <input
-                      id="address"
-                      name="address"
-                      type="text"
-                      value={form.address}
-                      onChange={update('address')}
-                      className={errors.address ? 'has-error' : ''}
-                      placeholder={t("12 El-Nasr Street, building 4, apartment 7")}
-                    />
-                    {errors.address && <span className="field-error">{t(errors.address)}</span>}
-                  </div>
-
-                  <div className="col-md-6">
-                    <label htmlFor="postalCode">{t("Postal code")}</label>
-                    <input
-                      id="postalCode"
-                      name="postalCode"
-                      type="text"
-                      inputMode="numeric"
-                      value={form.postalCode}
-                      onChange={update('postalCode')}
-                      className={errors.postalCode ? 'has-error' : ''}
-                      placeholder="11511"
-                    />
-                    {errors.postalCode && <span className="field-error">{t(errors.postalCode)}</span>}
-                  </div>
-
-                  <div className="col-md-6">
-                    <label htmlFor="notes">{t("Delivery notes (optional)")}</label>
-                    <input
-                      id="notes"
-                      name="notes"
-                      type="text"
-                      value={form.notes}
-                      onChange={update('notes')}
-                      placeholder={t("Ring the bell twice")}
-                    />
-                  </div>
-                </div>
-
-                <h4 className="form-subheading">{t("Payment")}</h4>
-
-                <div className="payment-options">
-                  <label className={form.payment === 'cod' ? 'is_selected' : ''}>
-                    <input
-                      type="radio"
-                      name="payment"
-                      value="cod"
-                      checked={form.payment === 'cod'}
-                      onChange={update('payment')}
-                    />
-                    <span>
-                      <strong>{t("Cash on delivery")}</strong>
-                      <small>{t("Pay the courier when your order arrives.")}</small>
-                    </span>
-                  </label>
-
-                  <label className={form.payment === 'card' ? 'is_selected' : ''}>
-                    <input
-                      type="radio"
-                      name="payment"
-                      value="card"
-                      checked={form.payment === 'card'}
-                      onChange={update('payment')}
-                    />
-                    <span>
-                      <strong>{t("Card on delivery")}</strong>
-                      <small>{t("The courier brings a card reader.")}</small>
-                    </span>
-                  </label>
-                </div>
-
-                <button type="submit" className="store-btn store-btn-dark checkout-submit">
-                  {t("Place order ·")} {formatPrice(total)}
+                </fieldset>
+                <button type="submit" disabled={placing} className="store-btn store-btn-dark checkout-submit">
+                  {placing ? t('Sending…') : t('Place order ·')} {formatPrice(total)}
                 </button>
+                {status === 'inactive' && <p role="alert">{t('Order email is awaiting activation. Please contact the store.')}</p>}
+                {status === 'error' && <p role="alert">{t('Could not confirm your order. Please try again.')}</p>}
               </form>
             </div>
 
