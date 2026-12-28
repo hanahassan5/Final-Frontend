@@ -1,10 +1,9 @@
 // contact page
 import React, { useState } from 'react';
-import { STORE_EMAIL, sendStoreEmail } from '../data/contact';
+import { STORE_EMAIL, WHATSAPP, sendStoreEmail } from '../data/contact';
 import { useSettings } from '../Settings';
 import PageHeading from '../components/PageHeading';
 
-const whatsapp = 'https://wa.me/201000376157';
 const EMPTY = { name: '', email: '', message: '' };
 
 function ContactPage() {
@@ -42,7 +41,7 @@ function ContactPage() {
 
     if (channel === 'whatsapp') {
       const text = encodeURIComponent(form.name.trim() + '\n\n' + form.message.trim());
-      window.location.href = `${whatsapp}?text=${text}`;
+      window.location.href = `${WHATSAPP}?text=${text}`;
       return;
     }
 
@@ -79,7 +78,7 @@ function ContactPage() {
                 <h6>
                   <span>{t("WhatsApp")}</span>
                   <br />
-                  <a dir="ltr" href={whatsapp}>+20 100 037 6157</a>
+                  <a dir="ltr" href={WHATSAPP}>+20 100 037 6157</a>
                 </h6>
               </div>
 
@@ -169,7 +168,7 @@ function ContactPage() {
                 {status === 'inactive' && (
                   <p role="alert">{t('Email is awaiting activation. Please use WhatsApp for now.')}</p>
                 )}
-                {status === 'error' && (
+                {(status === 'error' || status === 'timeout') && (
                   <p role="alert">{t('Could not send. Please retry or use WhatsApp.')}</p>
                 )}
               </form>

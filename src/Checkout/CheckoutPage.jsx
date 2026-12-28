@@ -5,7 +5,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from 'react-use-cart';
 import PageHeading from '../components/PageHeading';
 import { shippingFor } from '../utils/format';
-import { createOrderNumber, saveOrder, sendOrder } from '../utils/order';
+import { WHATSAPP } from '../data/contact';
+import { createOrderNumber, orderMessage, saveOrder, sendOrder } from '../utils/order';
 
 const EMPTY_FORM = {
   fullName: '',
@@ -39,7 +40,8 @@ function CheckoutPage() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
-  const placing = status === 'sending';
+  const [pending, setPending] = useState(null);
+  const placing = status === 'sending' || status === 'slow';
 
   const shipping = shippingFor(cartTotal);
   const total = cartTotal + shipping;
@@ -72,7 +74,7 @@ function CheckoutPage() {
     setStatus('sending');
 
     const order = {
-      orderNumber: createOrderNumber(),
+      orderNumber: pending?.orderNumber || createOrderNumber(),
       placedAt: new Date().toISOString(),
       customer: {
         fullName: form.fullName.trim(),
@@ -97,7 +99,10 @@ function CheckoutPage() {
       total
     };
 
+    setPending(order);
+    const timer = setTimeout(() => setStatus('slow'), 12000);
     const result = await sendOrder(order);
+    clearTimeout(timer);
     if (result !== 'sent') {
       setStatus(result);
       return;
@@ -276,6 +281,14 @@ function CheckoutPage() {
                 </button>
                 {status === 'inactive' && <p role="alert">{t('Order email is awaiting activation. Please contact the store.')}</p>}
                 {status === 'error' && <p role="alert">{t('Could not confirm your order. Please try again.')}</p>}
+                {status === 'slow' && <p role="status">{t('Still waiting for confirmation. Please do not submit twice.')}</p>}
+                {status === 'timeout' && <p role="alert">{t('Confirmation timed out. Check with the store before retrying.')}</p>}
+                {pending && !['idle', 'sending'].includes(status) && (
+                  <a className="text-link" target="_blank" rel="noreferrer"
+                    href={WHATSAPP + '?text=' + encodeURIComponent([pending.customer.fullName, pending.customer.phone, orderMessage(pending)].join('\n'))}>
+                    {t('Check order on WhatsApp')} {pending.orderNumber}
+                  </a>
+                )}
               </form>
             </div>
 
