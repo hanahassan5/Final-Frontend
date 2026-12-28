@@ -7,9 +7,9 @@ import ProductCard from '../components/ProductCard';
 import { useProducts } from '../data/AllData';
 
 const ROOMS = [
-  { name: 'Furniture', image: '/assets/images/deal-01.jpg' },
-  { name: 'Home Decor', image: '/assets/images/featured.jpg' },
-  { name: 'Kitchen', image: '/assets/images/deal-02.jpg' }
+  { name: 'Furniture', image: process.env.PUBLIC_URL + '/assets/images/deal-01.jpg' },
+  { name: 'Home Decor', image: process.env.PUBLIC_URL + '/assets/images/featured.jpg' },
+  { name: 'Kitchen', image: process.env.PUBLIC_URL + '/assets/images/deal-02.jpg' }
 ];
 
 function Home() {

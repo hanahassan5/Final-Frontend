@@ -15,7 +15,7 @@ function AboutPage() {
           <div className="row align-items-center">
             <div className="col-lg-6 col-md-12">
               <div className="about-image">
-                <img src="/assets/images/featured.jpg" alt={t("A calm living room styled by Villa Store")} />
+                <img src={process.env.PUBLIC_URL + '/assets/images/featured.jpg'} alt={t("A calm living room styled by Villa Store")} />
               </div>
             </div>
 

@@ -88,7 +88,7 @@ function ContactPage() {
               </p>
 
               <div className="item phone">
-                <img src="/assets/images/phone-icon.png" alt="" />
+                <img src={process.env.PUBLIC_URL + '/assets/images/phone-icon.png'} alt="" />
                 <h6>
                   <span>{t("WhatsApp")}</span>
                   <br />
@@ -97,7 +97,7 @@ function ContactPage() {
               </div>
 
               <div className="item email">
-                <img src="/assets/images/email-icon.png" alt="" />
+                <img src={process.env.PUBLIC_URL + '/assets/images/email-icon.png'} alt="" />
                 <h6>
                   <span>{t("Email")}</span>
                   <br />

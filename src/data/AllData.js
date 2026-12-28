@@ -1,7 +1,13 @@
 // products data
 import axios from 'axios';
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import localProducts from '../data/products.json';
+import productsData from '../data/products.json';
+
+const localProducts = productsData.map((product) => ({
+  ...product,
+  image: process.env.PUBLIC_URL + product.image,
+  gallery: product.gallery.map((image) => process.env.PUBLIC_URL + image)
+}));
 
 const apiValue = createContext({ products: [], categories: [] });
 
