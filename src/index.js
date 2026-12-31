@@ -19,6 +19,7 @@ import SizeGuide from './Guide/SizeGuide';
 import FAQ from './Guide/FAQ';
 import NotFound from './NotFound';
 import './styles/store.css';
+import './Home/storefront.css';
 
 const router = createBrowserRouter([
   {

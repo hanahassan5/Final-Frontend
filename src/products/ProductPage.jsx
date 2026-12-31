@@ -109,6 +109,7 @@ function ProductPage() {
               <i className="fa fa-magnifying-glass" aria-hidden="true"></i>
               <input
                 type="search"
+                autoFocus={searchParams.has('search')}
                 value={query}
                 placeholder={t("Search products")}
                 aria-label={t("Search products")}
