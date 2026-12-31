@@ -17,7 +17,3 @@ export function shippingFor(subtotal) {
   if (amount <= 0) return 0;
   return amount >= FREE_SHIPPING_FROM ? 0 : FLAT_SHIPPING;
 }
-
-export function totalFor(subtotal) {
-  return (Number(subtotal) || 0) + shippingFor(subtotal);
-}

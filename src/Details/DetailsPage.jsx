@@ -6,6 +6,7 @@ import { useCart } from 'react-use-cart';
 import PageHeading from '../components/PageHeading';
 import ProductCard from '../components/ProductCard';
 import QuantityStepper from '../components/QuantityStepper';
+import { SaveButton } from '../components/Wishlist';
 import Rating from '../components/Rating';
 import { useProducts } from '../data/AllData';
 
@@ -144,6 +145,7 @@ function DetailsPage() {
                 </div>
 
                 <div className="product-actions-secondary">
+                  <SaveButton product={product} />
                   <Link to="/cart" className="text-link">
                     {t("View cart")} <i className="fa fa-arrow-right" aria-hidden="true"></i>
                   </Link>

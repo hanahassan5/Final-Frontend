@@ -14,6 +14,9 @@ import CheckoutPage from './Checkout/CheckoutPage';
 import OrderConfirmation from './Checkout/OrderConfirmation';
 import AboutPage from './About/AboutPage';
 import ContactPage from './Contact/ContactPage';
+import WishlistPage from './products/WishlistPage';
+import SizeGuide from './Guide/SizeGuide';
+import FAQ from './Guide/FAQ';
 import NotFound from './NotFound';
 import './styles/store.css';
 
@@ -30,6 +33,9 @@ const router = createBrowserRouter([
       { path: 'order-confirmation', element: <OrderConfirmation /> },
       { path: 'about', element: <AboutPage /> },
       { path: 'contact', element: <ContactPage /> },
+      { path: 'wishlist', element: <WishlistPage /> },
+      { path: 'size-guide', element: <SizeGuide /> },
+      { path: 'faq', element: <FAQ /> },
       { path: '*', element: <NotFound /> }
     ]
   }

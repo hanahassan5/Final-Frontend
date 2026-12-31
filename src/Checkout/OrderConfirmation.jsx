@@ -2,6 +2,7 @@
 import React from 'react';
 import { useSettings } from '../Settings';
 import { Link, useLocation } from 'react-router-dom';
+import { DiscountRow } from '../components/Coupon';
 import PageHeading from '../components/PageHeading';
 import { readLastOrder } from '../utils/order';
 
@@ -96,6 +97,7 @@ function OrderConfirmation() {
                     <span>{t("Subtotal")}</span>
                     <span>{formatPrice(order.subtotal)}</span>
                   </li>
+                  <DiscountRow discount={order.discount} />
                   <li>
                     <span>{t("Shipping")}</span>
                     <span>{order.shipping === 0 ? t("Free") : formatPrice(order.shipping)}</span>

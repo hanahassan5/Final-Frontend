@@ -3,16 +3,16 @@ import React from 'react';
 import { useSettings } from '../Settings';
 import { Link } from 'react-router-dom';
 import { useCart } from 'react-use-cart';
+import { Coupon, DiscountRow, useTotals } from '../components/Coupon';
 import PageHeading from '../components/PageHeading';
 import QuantityStepper from '../components/QuantityStepper';
-import { FREE_SHIPPING_FROM, shippingFor } from '../utils/format';
+import { FREE_SHIPPING_FROM } from '../utils/format';
 
 function CartPage() {
   const { t, formatPrice } = useSettings();
   const { items, updateItemQuantity, removeItem, emptyCart, isEmpty, cartTotal, totalItems } = useCart();
 
-  const shipping = shippingFor(cartTotal);
-  const total = cartTotal + shipping;
+  const { shipping, discount, total } = useTotals();
 
   return (
     <>
@@ -93,11 +93,13 @@ function CartPage() {
                 <div className="summary-card">
                   <h4>{t("Order summary")}</h4>
 
+                  <Coupon />
                   <ul className="summary-list">
                     <li>
                       <span>{t("Subtotal")}</span>
                       <span>{formatPrice(cartTotal)}</span>
                     </li>
+                    <DiscountRow discount={discount} />
                     <li>
                       <span>{t("Shipping")}</span>
                       <span>{shipping === 0 ? t("Free") : formatPrice(shipping)}</span>

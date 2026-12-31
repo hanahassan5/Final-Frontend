@@ -1,6 +1,7 @@
 // layout
 import React from 'react';
 import { SettingsProvider } from './Settings';
+import { WishlistProvider } from './components/Wishlist';
 import { Outlet } from 'react-router-dom';
 import Preloader from './temp/Preloader';
 import SubNav from './temp/SubNav';
@@ -11,12 +12,14 @@ import ScrollToTop from './components/ScrollToTop';
 function App() {
   return (
     <SettingsProvider>
-      <ScrollToTop />
-      <Preloader />
-      <SubNav />
-      <Navbar />
-      <Outlet />
-      <Footer />
+      <WishlistProvider>
+        <ScrollToTop />
+        <Preloader />
+        <SubNav />
+        <Navbar />
+        <Outlet />
+        <Footer />
+      </WishlistProvider>
     </SettingsProvider>
   );
 }

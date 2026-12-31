@@ -3,8 +3,8 @@ import React, { useState } from 'react';
 import { useSettings } from '../Settings';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from 'react-use-cart';
+import { DiscountRow, useTotals } from '../components/Coupon';
 import PageHeading from '../components/PageHeading';
-import { shippingFor } from '../utils/format';
 import { WHATSAPP } from '../data/contact';
 import { createOrderNumber, orderMessage, saveOrder, sendOrder } from '../utils/order';
 
@@ -43,8 +43,7 @@ function CheckoutPage() {
   const [pending, setPending] = useState(null);
   const placing = status === 'sending' || status === 'slow';
 
-  const shipping = shippingFor(cartTotal);
-  const total = cartTotal + shipping;
+  const { shipping, discount, total } = useTotals();
 
   const update = (field) => (event) => {
     const { value } = event.target;
@@ -95,6 +94,7 @@ function CheckoutPage() {
         image: item.image
       })),
       subtotal: cartTotal,
+      discount,
       shipping,
       total
     };
@@ -314,6 +314,7 @@ function CheckoutPage() {
                     <span>{t("Subtotal")}</span>
                     <span>{formatPrice(cartTotal)}</span>
                   </li>
+                  <DiscountRow discount={discount} />
                   <li>
                     <span>{t("Shipping")}</span>
                     <span>{shipping === 0 ? t("Free") : formatPrice(shipping)}</span>

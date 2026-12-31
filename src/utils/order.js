@@ -20,6 +20,7 @@ export function orderMessage(order) {
     ...products,
     '',
     'قيمة المنتجات: ' + order.subtotal + ' EGP',
+    ...(order.discount ? ['خصم VILLA10: ' + order.discount + ' EGP'] : []),
     'الشحن: ' + order.shipping + ' EGP',
     'الإجمالي: ' + order.total + ' EGP'
   ].join('\n');

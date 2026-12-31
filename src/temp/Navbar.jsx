@@ -2,10 +2,12 @@
 import React, { useEffect, useState } from 'react';
 import { useSettings } from '../Settings';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useWishlist } from '../components/Wishlist';
 import { useCart } from 'react-use-cart';
 
 function Navbar() {
   const { t, language, setLanguage, theme, setTheme } = useSettings();
+  const { ids } = useWishlist();
   const { totalItems } = useCart();
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -60,6 +62,11 @@ function Navbar() {
                 </li>
                 <li>
                   <NavLink to="/contact">{t("Contact Us")}</NavLink>
+                </li>
+                <li>
+                  <NavLink to="/wishlist" aria-label={t('Wishlist')} title={t('Wishlist')}>
+                    <i className="fa fa-heart" aria-hidden="true" /> {ids.length || ''}
+                  </NavLink>
                 </li>
                 <li>
                   <NavLink to="/cart" className="nav-cart">

@@ -22,6 +22,7 @@ function Footer() {
               <li>
                 <Link to="/products">{t("All products")}</Link>
               </li>
+              <li><Link to="/wishlist">{t('Wishlist')}</Link></li>
               <li>
                 <Link to="/cart">{t("Your cart")}</Link>
               </li>
@@ -39,6 +40,8 @@ function Footer() {
               <li>
                 <i className="fa fa-phone" aria-hidden="true"></i> +20 100 037 6157
               </li>
+              <li><Link to="/size-guide">{t('Size guide')}</Link></li>
+              <li><Link to="/faq">{t('Frequently asked questions')}</Link></li>
               <li>
                 <Link to="/contact">{t("Contact page")}</Link>
               </li>

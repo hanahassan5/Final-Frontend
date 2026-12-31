@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSettings } from '../Settings';
 import { Link } from 'react-router-dom';
 import { useCart } from 'react-use-cart';
+import { SaveButton } from './Wishlist';
 import Rating from './Rating';
 
 function ProductCard({ product }) {
@@ -34,6 +35,7 @@ function ProductCard({ product }) {
   return (
     <div className="col-lg-4 col-md-6">
       <div className="item store-card">
+        <SaveButton product={product} />
         <Link to={`/details/${product.id}`} className="store-card-image">
           <img src={product.image} alt={t(product.title)} />
         </Link>
