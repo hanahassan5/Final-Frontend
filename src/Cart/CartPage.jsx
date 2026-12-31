@@ -4,15 +4,16 @@ import { useSettings } from '../Settings';
 import { Link } from 'react-router-dom';
 import { useCart } from 'react-use-cart';
 import { Coupon, DiscountRow, useTotals } from '../components/Coupon';
+import Governorate from '../components/Governorate';
 import PageHeading from '../components/PageHeading';
 import QuantityStepper from '../components/QuantityStepper';
-import { FREE_SHIPPING_FROM } from '../utils/format';
+import { FREE_SHIPPING_OVER } from '../utils/format';
 
 function CartPage() {
   const { t, formatPrice } = useSettings();
   const { items, updateItemQuantity, removeItem, emptyCart, isEmpty, cartTotal, totalItems } = useCart();
 
-  const { shipping, discount, total } = useTotals();
+  const { governorate, shipping, discount, total } = useTotals();
 
   return (
     <>
@@ -93,6 +94,7 @@ function CartPage() {
                 <div className="summary-card">
                   <h4>{t("Order summary")}</h4>
 
+                  <Governorate value={governorate} />
                   <Coupon />
                   <ul className="summary-list">
                     <li>
@@ -112,7 +114,7 @@ function CartPage() {
 
                   {shipping > 0 && (
                     <p className="summary-note">
-                      {t("Add")} {formatPrice(FREE_SHIPPING_FROM - cartTotal)} {t("more to get free delivery.")}
+                      {t('Free delivery on orders over')} {formatPrice(FREE_SHIPPING_OVER)}
                     </p>
                   )}
 

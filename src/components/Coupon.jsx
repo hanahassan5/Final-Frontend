@@ -8,9 +8,10 @@ const CODE = 'VILLA10';
 
 export function useTotals() {
   const { cartTotal, metadata } = useCart();
-  const shipping = shippingFor(cartTotal);
+  const governorate = metadata?.governorate || 'Cairo';
+  const shipping = shippingFor(cartTotal, governorate);
   const discount = metadata?.coupon === CODE ? Math.round(cartTotal * 10) / 100 : 0;
-  return { shipping, discount, total: Number((cartTotal - discount + shipping).toFixed(2)) };
+  return { governorate, shipping, discount, total: Number((cartTotal - discount + shipping).toFixed(2)) };
 }
 
 export function Coupon() {

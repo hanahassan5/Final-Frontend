@@ -1,5 +1,6 @@
 // home page
 import React from 'react';
+import { FREE_SHIPPING_OVER, MIN_SHIPPING } from '../utils/format';
 import { useSettings } from '../Settings';
 import { Link } from 'react-router-dom';
 import Banner from './Banner';
@@ -13,7 +14,8 @@ const ROOMS = [
 ];
 
 function Home() {
-  const { t } = useSettings();
+  const { t, language } = useSettings();
+  const threshold = FREE_SHIPPING_OVER.toLocaleString(language === 'ar' ? 'ar-EG' : 'en-EG');
   const { products } = useProducts();
   const featured = products.filter((product) => product.featured).slice(0, 6);
 
@@ -52,8 +54,8 @@ function Home() {
             <div className="col-lg-4 col-md-6">
               <div className="perk-card">
                 <i className="fa fa-truck-fast" aria-hidden="true"></i>
-                <h4>{t("Free delivery from EGP 200")}</h4>
-                <p>{t("Orders from EGP 200 are delivered free inside Cairo and Giza within three days.")}</p>
+                <h4>{t('Free delivery over EGP {amount}').replace('{amount}', threshold)}</h4>
+                <p>{t('Delivery starts at EGP {fee} and varies by governorate.').replace('{fee}', MIN_SHIPPING.toLocaleString(language === 'ar' ? 'ar-EG' : 'en-EG'))}</p>
               </div>
             </div>
             <div className="col-lg-4 col-md-6">

@@ -10,6 +10,7 @@ export function orderMessage(order) {
   return [
     'رقم الطلب: ' + orderNumber,
     'تاريخ الطلب: ' + new Date(order.placedAt).toLocaleString('ar-EG', { timeZone: 'Africa/Cairo' }),
+    'المحافظة: ' + customer.governorate,
     'المدينة: ' + customer.city,
     'عنوان التوصيل: ' + customer.address,
     'الرمز البريدي: ' + customer.postalCode,

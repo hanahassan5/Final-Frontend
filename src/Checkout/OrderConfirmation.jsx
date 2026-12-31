@@ -72,7 +72,7 @@ function OrderConfirmation() {
                   <li>
                     <span>{t("Delivering to")}</span>
                     <strong>
-                      {order.customer.address}, {order.customer.city} {order.customer.postalCode}
+                      {order.customer.address}, {order.customer.city} {order.customer.governorate && t(order.customer.governorate)} {order.customer.postalCode}
                     </strong>
                   </li>
                 </ul>

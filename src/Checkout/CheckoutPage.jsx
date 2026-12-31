@@ -4,6 +4,7 @@ import { useSettings } from '../Settings';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from 'react-use-cart';
 import { DiscountRow, useTotals } from '../components/Coupon';
+import Governorate from '../components/Governorate';
 import PageHeading from '../components/PageHeading';
 import { WHATSAPP } from '../data/contact';
 import { createOrderNumber, orderMessage, saveOrder, sendOrder } from '../utils/order';
@@ -43,7 +44,7 @@ function CheckoutPage() {
   const [pending, setPending] = useState(null);
   const placing = status === 'sending' || status === 'slow';
 
-  const { shipping, discount, total } = useTotals();
+  const { governorate, shipping, discount, total } = useTotals();
 
   const update = (field) => (event) => {
     const { value } = event.target;
@@ -76,6 +77,7 @@ function CheckoutPage() {
       orderNumber: pending?.orderNumber || createOrderNumber(),
       placedAt: new Date().toISOString(),
       customer: {
+        governorate,
         fullName: form.fullName.trim(),
         email: form.email.trim(),
         phone: form.phone.trim(),
@@ -188,6 +190,9 @@ function CheckoutPage() {
                       {errors.phone && <span className="field-error">{t(errors.phone)}</span>}
                     </div>
 
+                    <div className="col-md-6">
+                      <Governorate value={governorate} />
+                    </div>
                     <div className="col-md-6">
                       <label htmlFor="city">{t("City")}</label>
                       <input

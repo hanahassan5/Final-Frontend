@@ -1151,6 +1151,16 @@
   accent-color: var(--accent);
 }
 
+/* store footer */
+footer {
+  --footer-accent: #ffba91;
+  background-color: #49372c;
+}
+
+[data-theme="dark"] footer {
+  background-color: #30251e;
+}
+
 footer .footer-top {
   padding: 60px 0 30px;
 }
@@ -1175,8 +1185,8 @@ footer .footer-top p {
   margin: 0;
   font-size: 14px;
   line-height: 26px;
-  text-align: left;
-  color: #b9b9b9;
+  text-align: start;
+  color: #ecdfd3;
 }
 
 .footer-links {
@@ -1191,34 +1201,34 @@ footer .footer-top p {
   gap: 10px;
   margin-bottom: 12px;
   font-size: 14px;
-  color: #b9b9b9;
+  color: #ecdfd3;
 }
 
 .footer-links a {
-  color: #b9b9b9;
+  color: #ecdfd3;
 }
 
 .footer-links a:hover {
-  color: var(--accent);
+  color: var(--footer-accent);
 }
 
 .footer-links i {
   font-size: 13px;
-  color: var(--accent);
+  color: var(--footer-accent);
 }
 
 footer .footer-copy {
   margin: 0;
   padding: 24px 0;
-  border-top: 1px solid #333;
+  border-top: 1px solid #ffffff26;
   font-size: 13px;
   line-height: 22px !important;
   text-align: center;
-  color: #8f8f8f;
+  color: #d1c0b2;
 }
 
 footer .footer-copy a {
-  color: #cfcfcf;
+  color: #fff4e7;
 }
 
 .cart-badge {
@@ -1515,4 +1525,15 @@ footer .footer-copy a {
 .coupon-form [role="alert"] {
   display: block;
   color: var(--accent);
+}
+
+/* delivery destination */
+.shipping-destination select {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 6px 0 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
 }

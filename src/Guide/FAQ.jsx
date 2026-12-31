@@ -3,12 +3,12 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useSettings } from '../Settings';
 import PageHeading from '../components/PageHeading';
-import { FREE_SHIPPING_FROM, FLAT_SHIPPING } from '../utils/format';
+import { FREE_SHIPPING_OVER, MIN_SHIPPING } from '../utils/format';
 
 export default function FAQ() {
   const { t, formatPrice } = useSettings();
   const questions = [
-    [t('How much is delivery?'), t('Free delivery from') + ' ' + formatPrice(FREE_SHIPPING_FROM) + '. ' + t('Below that, delivery costs') + ' ' + formatPrice(FLAT_SHIPPING) + '.'],
+    [t('How much is delivery?'), t('Free delivery on orders over') + ' ' + formatPrice(FREE_SHIPPING_OVER) + '. ' + t('Delivery costs vary by governorate, starting at') + ' ' + formatPrice(MIN_SHIPPING) + '.'],
     [t('When do I pay?'), t('Choose cash or card at checkout and pay the courier on delivery.')],
     [t('How do I use a coupon?'), t('Enter VILLA10 in your cart for 10% off the products. Shipping is calculated before the discount.')],
     [t('Where can I find my order number?'), t('Open your latest confirmation on the same device and browser.'), '/order-confirmation', t('Order Confirmation')],
